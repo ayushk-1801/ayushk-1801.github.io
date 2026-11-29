@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import portfolio from "@/data/portfolio.json";
 
 export function SiteHeader() {
   return (
@@ -12,7 +13,7 @@ export function SiteHeader() {
           className="shrink-0 font-heading text-base font-semibold tracking-tight"
           href="/"
         >
-          Your Name
+          {portfolio.profile.name}
         </Link>
 
         <div className="flex items-center">
