@@ -2,6 +2,22 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+        pathname: "/u/143122971",
+        search: "?v=4",
+      },
+      {
+        protocol: "https",
+        hostname: "github.com",
+        pathname: "/*.png",
+        search: "?size=64",
+      },
+    ],
+  },
   async redirects() {
     return [
       {

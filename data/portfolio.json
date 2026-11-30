@@ -1,16 +1,31 @@
 {
   "profile": {
     "name": "Ayush Kumar Anand",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/143122971?v=4",
     "role": "Systems & Infrastructure Engineer",
     "headlineLead": "Hey, I’m a",
     "introduction": [
       "I’m an incoming Systems Engineer Intern at IBM and currently pursuing Computer Science and Artificial Intelligence at IIIT Delhi.",
-      "I’m interested in building the foundational software that powers modern computing from low-level systems and distributed storage to large-scale infrastructure.",
-      "I enjoy building systems from first principles, exploring consensus protocols, storage engines, concurrency, networking, fault tolerance, and performance optimization.",
-      "My work spans distributed systems, edge computing, and infrastructure engineering, with an emphasis on correctness, reliability, and performance."
+      "I build distributed systems and infrastructure software, with a focus on storage, consensus, and edge orchestration.",
+      "I’m most interested in what happens under load or failure: keeping replicas consistent, recovering cleanly, and using benchmarks to find where a design’s bottlenecks are."
+    ]
+  },
+  "openSource": {
+    "repositories": [
+      "PalisadoesFoundation/talawa-admin",
+      "apple/foundationdb",
+      "nats-io/nats-server",
+      "open-telemetry/opentelemetry-collector-contrib",
+      "zed-industries/zed"
     ]
   },
   "experience": [
+    {
+      "company": "IRAS-HUB, IIIT Delhi",
+      "role": "Undergraduate Research Fellow",
+      "dates": "Aug 2026 — Present",
+      "location": "New Delhi"
+    },
     {
       "company": "TrendSeer",
       "role": "Full Stack Engineer Intern",
@@ -18,7 +33,7 @@
       "location": "New Delhi (Remote)"
     },
     {
-      "company": "AIPHI AI",
+      "company": "Aiphi AI",
       "role": "Full Stack AI Engineer Intern",
       "dates": "May 2025 — Aug 2025",
       "location": "Bangalore (Remote)"
@@ -40,19 +55,19 @@
   "projects": [
     {
       "name": "Meridian",
-      "description": "Distributed edge orchestration and ML infrastructure for heterogeneous fleets.",
+      "description": "Engineered a distributed edge orchestration platform for heterogeneous fleets, combining a concurrent Go agent, persistent WebSockets, NATS JetStream, and Kubernetes for idempotent reconciliation and fault-tolerant deployments.",
       "detail": "P95 heartbeat: 53.98 ms · LiDAR throughput: 1,498 scans/s · Fleet: 100 agents",
       "href": ""
     },
     {
       "name": "Google File System",
-      "description": "GFS-inspired distributed file system in Go with replicated chunkservers.",
+      "description": "A Go file system inspired by GFS, with a single master coordinating replicated chunkservers, lease-based writes, snapshots, and recovery from failures.",
       "detail": "Read throughput: 604.8 MB/s · Replicated 1 MiB writes: 33.9 MB/s",
       "href": "https://github.com/ayushk-1801/gfs"
     },
     {
       "name": "Raft KV",
-      "description": "Linearizable Go key-value store built on custom Raft consensus.",
+      "description": "A linearizable distributed key-value store in Go with custom Raft consensus, durable write-ahead logging, snapshots, leader leases, and gRPC replication.",
       "detail": "gRPC replication: ~7× standard RPC performance",
       "href": "https://github.com/ayushk-1801/Raft-KV"
     }

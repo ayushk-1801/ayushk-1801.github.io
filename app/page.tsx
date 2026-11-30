@@ -1,5 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { ExperienceSection } from "@/components/experience-section";
+import { OpenSourceSection } from "@/components/open-source-section";
 import { SiteHeader } from "@/components/site-header";
 import portfolio from "@/data/portfolio.json";
 
@@ -14,18 +17,27 @@ export default function Home() {
       </Link>
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6 sm:pb-24" id="main-content" tabIndex={-1}>
-        <section aria-labelledby="home-title" className="pt-9 sm:pt-10" id="home">
-          <h1
-            className="max-w-[28rem] text-pretty text-2xl leading-snug tracking-tight"
-            id="home-title"
-          >
-            <span className="text-muted-foreground">{portfolio.profile.headlineLead} </span>
-            {portfolio.profile.role.toLowerCase()}.
-          </h1>
+        <section aria-labelledby="home-title" className="pt-6 sm:pt-7" id="home">
+          <div className="flex -translate-y-2 items-center justify-between gap-4">
+            <h1
+              className="max-w-[28rem] flex-1 text-pretty text-2xl leading-snug tracking-tight"
+              id="home-title"
+            >
+              <span className="text-muted-foreground">{portfolio.profile.headlineLead} </span>
+              {portfolio.profile.role.toLowerCase()}.
+            </h1>
+            <Image
+              alt={`${portfolio.profile.name} profile photo`}
+              className="size-20 shrink-0 rounded-full object-cover sm:size-24"
+              height={460}
+              src={portfolio.profile.avatarUrl}
+              width={460}
+            />
+          </div>
         </section>
 
         {portfolio.profile.introduction.length > 0 && (
-          <section aria-label="Introduction" className="mt-12 flex w-full flex-col gap-4 text-base leading-6 sm:mt-20">
+          <section aria-label="Introduction" className="mt-8 flex w-full flex-col gap-4 text-base leading-6 sm:mt-12">
             {portfolio.profile.introduction.map((paragraph) => (
               <p key={paragraph}>
                 {paragraph.split(/(IBM|IIIT Delhi)/g).map((part, index) => {
@@ -52,29 +64,22 @@ export default function Home() {
                 })}
               </p>
             ))}
+            <p>
+              Want to talk systems or collaborate?{" "}
+              <Link
+                className="font-semibold underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground"
+                href="#contact"
+              >
+                Get in touch.
+              </Link>
+            </p>
           </section>
         )}
 
+        <OpenSourceSection />
+
         {portfolio.experience.length > 0 && (
-          <section aria-labelledby="work-title" className="mt-12 sm:mt-20" id="work">
-            <h2 className="mb-6 text-lg font-normal" id="work-title">
-              Experience
-            </h2>
-            <ul className="flex flex-col gap-8">
-              {portfolio.experience.map(({ company, role, dates, location }) => (
-                <li className="grid grid-cols-[minmax(0,1fr)_minmax(7rem,40%)] items-start gap-x-4 gap-y-2 sm:flex sm:flex-row sm:justify-between sm:gap-6" key={company}>
-                  <div className="min-w-0">
-                    <h3 className="text-base font-semibold">{company}</h3>
-                    <p className="mt-1 text-sm leading-5 text-muted-foreground">{role}</p>
-                  </div>
-                  <div className="min-w-0 text-right text-sm leading-5 text-muted-foreground sm:shrink-0">
-                    <p className="tabular-nums">{dates}</p>
-                    {location && <p className="mt-1">{location}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <ExperienceSection experience={portfolio.experience} />
         )}
 
         {portfolio.education.length > 0 && (
