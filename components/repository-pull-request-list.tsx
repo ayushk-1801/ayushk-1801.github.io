@@ -46,12 +46,12 @@ export function RepositoryPullRequestList({
                 {status === "open" ? "Open" : "Merged"} pull request
               </span>
               <Link
-                className="min-w-0 text-sm leading-5 underline decoration-border underline-offset-4 hover:decoration-foreground"
+                className="min-w-0 text-base leading-6 underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
                 href={url}
                 rel="noreferrer"
                 target="_blank"
               >
-                {title} <span className="text-muted-foreground">#{number}</span>
+                {title} <span className="text-sm leading-5 text-muted-foreground">#{number}</span>
               </Link>
             </div>
             <time

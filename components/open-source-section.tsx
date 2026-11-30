@@ -14,10 +14,10 @@ export async function OpenSourceSection() {
       {repositories.length > 0 ? (
         <ul className="flex flex-col divide-y divide-border border-b border-border">
           {repositories.map(({ repository, pullRequests }, index) => (
-            <li className={`${index === 0 ? "pb-4 pt-0" : "py-4"}`} key={repository}>
+            <li className={`${index === 0 ? "pb-5 pt-0" : "py-5"}`} key={repository}>
               <div className="flex items-center justify-between gap-4">
                 <Link
-                  className="flex min-w-0 items-center gap-2 text-base font-semibold underline decoration-border underline-offset-4 hover:decoration-foreground"
+                  className="flex min-w-0 items-center gap-2 text-base font-semibold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
                   href={`https://github.com/${repository}`}
                   rel="noreferrer"
                   target="_blank"
@@ -45,7 +45,7 @@ export async function OpenSourceSection() {
         <p className="text-sm leading-5 text-muted-foreground">
           Contributions are temporarily unavailable. Visit my{" "}
           <Link
-            className="underline decoration-border underline-offset-4 hover:decoration-foreground"
+            className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
             href="https://github.com/ayushk-1801"
             rel="noreferrer"
             target="_blank"

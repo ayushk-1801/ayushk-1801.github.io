@@ -50,7 +50,7 @@ export default function Home() {
 
                   return href ? (
                     <Link
-                      className="font-semibold underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground"
+                      className="font-semibold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
                       href={href}
                       key={`${part}-${index}`}
                       rel="noreferrer"
@@ -67,7 +67,7 @@ export default function Home() {
             <p>
               Want to talk systems or collaborate?{" "}
               <Link
-                className="font-semibold underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground"
+                className="font-semibold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
                 href="#contact"
               >
                 Get in touch.
@@ -114,7 +114,7 @@ export default function Home() {
                   <div className="min-w-0">
                     {href ? (
                       <Link
-                        className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 text-base font-semibold underline decoration-border underline-offset-4 hover:decoration-foreground"
+                        className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 text-base font-semibold underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
                         href={href}
                         rel="noreferrer"
                         target="_blank"
@@ -170,7 +170,7 @@ export default function Home() {
                     className="relative top-[-0.25em] min-w-3 flex-1 border-b border-dotted border-border sm:min-w-4"
                   />
                   <Link
-                    className="min-w-0 max-w-[65%] break-all text-right underline decoration-border underline-offset-4 hover:decoration-foreground sm:break-normal"
+                    className="min-w-0 max-w-[65%] break-all text-right underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground sm:break-normal"
                     href={href}
                     {...(href.startsWith("https://")
                       ? { target: "_blank", rel: "noreferrer" }
