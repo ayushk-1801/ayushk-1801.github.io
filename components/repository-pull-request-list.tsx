@@ -55,7 +55,7 @@ export function RepositoryPullRequestList({
               </Link>
             </div>
             <time
-              className="shrink-0 text-sm leading-5 text-muted-foreground tabular-nums"
+              className="hidden shrink-0 text-sm leading-5 text-muted-foreground tabular-nums sm:block"
               dateTime={createdAt}
             >
               {dateFormatter.format(new Date(createdAt))}
