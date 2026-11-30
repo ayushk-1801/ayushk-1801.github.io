@@ -6,9 +6,39 @@ import { OpenSourceSection } from "@/components/open-source-section";
 import { SiteHeader } from "@/components/site-header";
 import portfolio from "@/data/portfolio.json";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: "https://ayushk-1801.github.io/",
+  mainEntity: {
+    "@type": "Person",
+    name: portfolio.profile.name,
+    url: "https://ayushk-1801.github.io/",
+    jobTitle: portfolio.profile.role,
+    description: portfolio.profile.introduction[1],
+    image: portfolio.profile.avatarUrl,
+    sameAs: portfolio.socials
+      .filter(({ label }) => ["GitHub", "LinkedIn", "X"].includes(label))
+      .map(({ href }) => href),
+    knowsAbout: [
+      "Distributed systems",
+      "Storage systems",
+      "Consensus algorithms",
+      "Edge orchestration",
+      "Go",
+    ],
+  },
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Link
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         href="#main-content"

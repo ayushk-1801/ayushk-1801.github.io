@@ -1,0 +1,27 @@
+# Ayush Kumar Anand
+
+> Portfolio of Ayush Kumar Anand, a Systems & Infrastructure Engineer focused on distributed systems and infrastructure software.
+
+Ayush builds distributed systems with a focus on storage, consensus, and edge orchestration. His work explores consistency, failure recovery, performance measurement, and bottlenecks under load.
+
+## Portfolio
+
+- [Portfolio homepage](https://ayushk-1801.github.io/): profile, experience, education, projects, achievements, and contact links.
+- [Open source contributions](https://ayushk-1801.github.io/#open-source): open and merged pull requests grouped by repository.
+- [Experience](https://ayushk-1801.github.io/#experience)
+- [Projects](https://ayushk-1801.github.io/#projects)
+- [Achievements](https://ayushk-1801.github.io/#achievements)
+- [Contact](https://ayushk-1801.github.io/#contact)
+
+## Projects
+
+- [Google File System](https://github.com/ayushk-1801/gfs): Go file system inspired by GFS, with replicated chunkservers, lease-based writes, snapshots, and failure recovery. The repository includes implementation details and benchmarks.
+- [Raft KV](https://github.com/ayushk-1801/Raft-KV): linearizable distributed key-value store in Go using Raft, durable write-ahead logging, snapshots, leader leases, and gRPC replication. The repository includes implementation details and benchmarks.
+- Meridian: distributed edge orchestration platform described on the [portfolio homepage](https://ayushk-1801.github.io/#projects).
+
+## Profiles
+
+- [GitHub](https://github.com/ayushk-1801)
+- [LinkedIn](https://linkedin.com/in/ayush-kumar-anand)
+- [X](https://x.com/ayushktwt)
+- [Email](mailto:ayushkumar.swe@gmail.com)

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { GitMerge, GitPullRequest } from "lucide-react";
-import type { RepositoryPullRequests } from "@/lib/github-pull-requests";
+import type { RepositoryPullRequests } from "@/lib/github-pull-request-data";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",

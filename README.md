@@ -21,7 +21,7 @@ The site is configured for static export. Run `pnpm build` to generate the deplo
 
 The workflow in `.github/workflows/pages.yml` builds and deploys the `main` branch to GitHub Pages. It sets the correct base path automatically for both project sites (`/<repository>/`) and user or organization sites (`/`). Open the repository's **Settings → Pages** and set the source to **GitHub Actions** before the first deployment.
 
-Open-source pull requests are fetched from GitHub during the build, so the displayed list updates with each deployment. The workflow provides its built-in `GITHUB_TOKEN` to avoid the unauthenticated API rate limit.
+Open-source pull requests are included in the build as a fallback, then refreshed in the visitor's browser from GitHub. The browser stores the results in versioned local storage for one hour and refreshes them after the cache expires. If the live request fails, the build-time or cached list remains visible. GitHub Pages has no server runtime, so this live refresh happens in the browser.
 
 ## Coss UI
 
