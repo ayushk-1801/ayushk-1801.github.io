@@ -1,4 +1,4 @@
-# Portfolio
+# ayushk-1801.github.io
 
 A Next.js App Router project configured with TypeScript, Tailwind CSS v4, and Coss UI.
 
