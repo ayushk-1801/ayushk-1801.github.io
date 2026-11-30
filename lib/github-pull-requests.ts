@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import portfolio from "@/data/portfolio.json";
 
 type PullRequestStatus = "open" | "merged";
@@ -66,6 +65,7 @@ function parsePullRequests(
 }
 
 async function fetchPullRequests(status: PullRequestStatus): Promise<PullRequest[]> {
+  const token = process.env.GITHUB_TOKEN;
   const params = new URLSearchParams({
     q: `author:ayushk-1801 type:pr is:${status}`,
     per_page: "100",
@@ -76,6 +76,7 @@ async function fetchPullRequests(status: PullRequestStatus): Promise<PullRequest
     headers: {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   });
 
@@ -91,8 +92,6 @@ async function fetchPullRequests(status: PullRequestStatus): Promise<PullRequest
 }
 
 export async function getRepositoryPullRequests(): Promise<RepositoryPullRequests[]> {
-  "use cache";
-  cacheLife("hours");
   const allowedRepositories = new Set(portfolio.openSource.repositories);
 
   try {

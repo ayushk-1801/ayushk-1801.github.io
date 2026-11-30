@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  trailingSlash: true,
+  basePath: process.env.NEXT_BASE_PATH || undefined,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -18,17 +21,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: "/resume",
-        destination: "https://drive.google.com/file/d/1jk2EDlhcSFASnCA-F7Dh8DoJjQQprQtt/view?usp=sharing",
-        permanent: true,
-      },
-    ];
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

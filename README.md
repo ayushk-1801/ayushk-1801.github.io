@@ -15,6 +15,14 @@ Open [http://localhost:3000](http://localhost:3000) to view the app. The starter
 
 Edit [`data/portfolio.json`](data/portfolio.json) to update the profile, experience, education, projects, achievements, and links shown on the site. Sections with empty arrays are hidden automatically. Leave a work location empty when you do not want to show one.
 
+## GitHub Pages
+
+The site is configured for static export. Run `pnpm build` to generate the deployable site in `out/`.
+
+The workflow in `.github/workflows/pages.yml` builds and deploys the `main` branch to GitHub Pages. It sets the correct base path automatically for both project sites (`/<repository>/`) and user or organization sites (`/`). Open the repository's **Settings → Pages** and set the source to **GitHub Actions** before the first deployment.
+
+Open-source pull requests are fetched from GitHub during the build, so the displayed list updates with each deployment. The workflow provides its built-in `GITHUB_TOKEN` to avoid the unauthenticated API rate limit.
+
 ## Coss UI
 
 The Coss style preset provides the theme tokens and component primitives in `components/ui`. Add more components with:
