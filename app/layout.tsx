@@ -32,21 +32,13 @@ export const metadata: Metadata = {
     siteName: portfolio.profile.name,
     title: `${portfolio.profile.name} — ${portfolio.profile.role}`,
     description: portfolio.profile.introduction[1],
-    images: [
-      {
-        url: "/social-card.png",
-        width: 1200,
-        height: 630,
-        alt: socialImageAlt,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@ayushktwt",
     title: `${portfolio.profile.name} — ${portfolio.profile.role}`,
     description: portfolio.profile.introduction[1],
-    images: [{ url: "/social-card.png", alt: socialImageAlt }],
+    images: [{ url: "/opengraph-image", alt: socialImageAlt }],
   },
 };
 
